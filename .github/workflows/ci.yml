@@ -13,7 +13,7 @@ env:
 
 jobs:
   # ---------------------------------------------------------------
-  # 1. Gitleaks : recherche de secrets (TP2)
+  # 1. Gitleaks : recherche de secrets 
   # ---------------------------------------------------------------
   gitleaks:
     name: 1. Gitleaks - secrets
@@ -37,7 +37,7 @@ jobs:
           path: results.sarif
           if-no-files-found: ignore    
   # ---------------------------------------------------------------
-  # 2. Build Maven + tests unitaires (TP1)
+  # 2. Build Maven + tests unitaires 
   # ---------------------------------------------------------------
   build:
     name: 2. Build Maven + tests
@@ -65,7 +65,7 @@ jobs:
           retention-days: 1
 
   # ---------------------------------------------------------------
-  # 3. SonarCloud : SAST + Quality Gate bloquant (TP3)
+  # 3. SonarCloud : SAST + Quality Gate bloquant 
   # ---------------------------------------------------------------
   sonarcloud:
     name: 3. SonarCloud - SAST + Quality Gate
@@ -105,7 +105,7 @@ jobs:
             -Dsonar.qualitygate.wait=true
             -Dsonar.qualitygate.timeout=300
   # ---------------------------------------------------------------
-  # 4. Docker : build + test du conteneur (TP1 / TP2)
+  # 4. Docker : build + test du conteneur 
   # ---------------------------------------------------------------
   docker-build-test:
     name: 4. Docker - build + test
@@ -146,7 +146,7 @@ jobs:
           retention-days: 1
 
   # ---------------------------------------------------------------
-  # 5. Trivy : CVE de l'image, bloquant (TP2)
+  # 5. Trivy : CVE de l'image, bloquant 
   # ---------------------------------------------------------------
   trivy:
     name: 5. Trivy - scan de l'image
@@ -184,7 +184,7 @@ jobs:
           if-no-files-found: ignore
 
     # ---------------------------------------------------------------
-  # 6. SBOM : inventaire des composants de l'image (Syft) - NOUVEAU
+  # 6. SBOM : inventaire des composants de l'image (Syft) 
   # ---------------------------------------------------------------
   sbom:
     name: 6. SBOM - Syft (CycloneDX)
@@ -214,7 +214,7 @@ jobs:
           path: sbom.cyclonedx.json
 
     # ---------------------------------------------------------------
-  # 7. Push Docker Hub : seulement si TOUT est vert, sur main (TP1 / TP2)
+  # 7. Push Docker Hub : seulement si TOUT est vert, sur main 
   # ---------------------------------------------------------------
   push:
     name: 7. Push Docker Hub
@@ -250,7 +250,7 @@ jobs:
           echo "digest=${REF#*@}" >> "$GITHUB_OUTPUT"
           echo "Image poussee : $REF"
   # ---------------------------------------------------------------
-  # 8. Cosign : signature de l'image + SBOM attache (sans cle) - NOUVEAU
+  # 8. Cosign : signature de l'image + SBOM attache (sans cle) 
   # ---------------------------------------------------------------
   sign:
     name: 8. Cosign - signature + attestation SBOM
@@ -285,7 +285,7 @@ jobs:
           cosign attest --yes --type cyclonedx \
             --predicate sbom.cyclonedx.json "$IMAGE_NAME@$DIGEST"
   # ---------------------------------------------------------------
-  # 9. Cosign : verification de la signature et du SBOM - NOUVEAU
+  # 9. Cosign : verification de la signature et du SBOM 
   # ---------------------------------------------------------------
   verify:
     name: 9. Cosign - verification
