@@ -17,3 +17,5 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=30s --retries=3 \
   CMD ["wget", "-qO-", "http://localhost:8080/"]
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+
+
